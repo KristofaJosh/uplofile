@@ -125,14 +125,14 @@ importers:
         specifier: 1.2.4
         version: 1.2.4(@types/react@19.2.14)(react@19.3.0)
       '@react-router/node':
-        specifier: 7.18.5
-        version: 7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3)
+        specifier: 8.5.3
+        version: 8.5.3(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3)
       '@react-router/serve':
         specifier: 7.18.5
         version: 7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@6.0.3)
       '@vercel/react-router':
         specifier: ^1.3.0
-        version: 1.3.0(@react-router/dev@7.18.5(@react-router/serve@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@6.0.3))(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(terser@5.51.2)(typescript@6.0.3)(vite@7.3.7(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.8.3))(yaml@2.8.3))(@react-router/node@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3))(isbot@5.1.40)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 1.3.0(@react-router/dev@7.18.5(@react-router/serve@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@6.0.3))(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(terser@5.51.2)(typescript@6.0.3)(vite@7.3.7(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.8.3))(yaml@2.8.3))(@react-router/node@8.5.3(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3))(isbot@5.1.40)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -1799,6 +1799,16 @@ packages:
       typescript:
         optional: true
 
+  '@react-router/node@8.5.3':
+    resolution: {integrity: sha512-QqrRKldHLGzcbbZQVPbLSQHLSGG/G3TbqqtQSiEBgViFQQik9d1BmnM9L95yT1q+bhHhbVlxa3Qovvq2JbF6Pw==}
+    engines: {node: '>=22.22.0'}
+    peerDependencies:
+      react-router: 8.5.3
+      typescript: ^5.1.0 || ^6.0.0 || ^7.0.0
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@react-router/serve@7.18.5':
     resolution: {integrity: sha512-69Hk+FBjnUWdnMtrOa321xhqRIMWwVC/4RoCEC8NuXrILkBMH8YlY4ppCZqyAa3AV8pWDJRQXjjHX3Ilt3gvwg==}
     engines: {node: '>=20.0.0'}
@@ -1808,6 +1818,9 @@ packages:
 
   '@remix-run/node-fetch-server@0.13.1':
     resolution: {integrity: sha512-dOL+A/C84EA47gO/ps52KGrVSiYy96512rwtbXmJfWKYFm1FbrbjA3jao1hcIfao+jwVNEaZ1kTMwFjiino+HQ==}
+
+  '@remix-run/node-fetch-server@0.14.2':
+    resolution: {integrity: sha512-1cpM/f5i1ka/9CUMBwZXZp7Bn92x8VQjzg+F4eEe88DlVdNHkAKrf/vvbZoYgdkfy2bWHtGC6LQGLmojEqOF4Q==}
 
   '@rollup/plugin-commonjs@29.0.3':
     resolution: {integrity: sha512-ZaOxZceP7SOUW7Lqw5IRVweSQYWaeIPnXIGLiB690EBA3FGJTO40EEr2L5yZplJWsgTCogILRSpcAe7+U0Otdg==}
@@ -7747,6 +7760,13 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
+  '@react-router/node@8.5.3(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3)':
+    dependencies:
+      '@remix-run/node-fetch-server': 0.14.2
+      react-router: 7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+    optionalDependencies:
+      typescript: 6.0.3
+
   '@react-router/serve@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
       '@mjackson/node-fetch-server': 0.2.0
@@ -7763,6 +7783,8 @@ snapshots:
       - typescript
 
   '@remix-run/node-fetch-server@0.13.1': {}
+
+  '@remix-run/node-fetch-server@0.14.2': {}
 
   '@rollup/plugin-commonjs@29.0.3(rollup@4.68.9)':
     dependencies:
@@ -8398,10 +8420,10 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vercel/react-router@1.3.0(@react-router/dev@7.18.5(@react-router/serve@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@6.0.3))(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(terser@5.51.2)(typescript@6.0.3)(vite@7.3.7(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.8.3))(yaml@2.8.3))(@react-router/node@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3))(isbot@5.1.40)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@vercel/react-router@1.3.0(@react-router/dev@7.18.5(@react-router/serve@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@6.0.3))(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(terser@5.51.2)(typescript@6.0.3)(vite@7.3.7(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.8.3))(yaml@2.8.3))(@react-router/node@8.5.3(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3))(isbot@5.1.40)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@react-router/dev': 7.18.5(@react-router/serve@7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@6.0.3))(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(terser@5.51.2)(typescript@6.0.3)(vite@7.3.7(@types/node@25.8.0)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2)(yaml@2.8.3))(yaml@2.8.3)
-      '@react-router/node': 7.18.5(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3)
+      '@react-router/node': 8.5.3(react-router@7.18.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(typescript@6.0.3)
       '@vercel/static-config': 3.3.0
       isbot: 5.1.40
       react: 19.3.0
