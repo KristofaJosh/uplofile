@@ -29,6 +29,7 @@ export default [
   route("examples/avatar", "routes/examples/avataruploader.tsx"),
   route("examples/file-list", "routes/examples/filelistwithactions.tsx"),
   route("examples/video", "routes/examples/videouploader.tsx"),
+  route("examples/pdf", "routes/examples/pdfuploader.tsx"),
   route("examples/validation", "routes/examples/beforeuploadvalidation.tsx"),
   route("examples/form", "routes/examples/formintegration.tsx"),
   route("examples/root-imperative", "routes/examples/rootimperative.tsx"),

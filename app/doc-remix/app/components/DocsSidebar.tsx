@@ -48,6 +48,7 @@ export const sidebarItems: SidebarSection[] = [
       { title: "Sortable gallery", href: "/examples/sortable-gallery" },
       { title: "Avatar", href: "/examples/avatar" },
       { title: "Video uploader", href: "/examples/video" },
+      { title: "PDF uploader", href: "/examples/pdf" },
       { title: "File list", href: "/examples/file-list" },
       { title: "Validation", href: "/examples/validation" },
       { title: "Form integration", href: "/examples/form" },

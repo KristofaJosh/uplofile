@@ -27,6 +27,7 @@ const publicRoutes = [
   "/examples/avatar",
   "/examples/file-list",
   "/examples/video",
+  "/examples/pdf",
   "/examples/validation",
   "/examples/form",
   "/examples/root-imperative",
