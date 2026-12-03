@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import { IoChevronBack, IoChevronForward } from "react-icons/io5";
+import { Button } from "@/components/ui/button";
 
 // Set the worker in the same module that renders <Document>.
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -30,26 +31,30 @@ export default function PdfViewer({ file }: { file?: File | string }) {
       </Document>
 
       {pages > 0 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border bg-background/80 p-1 text-xs shadow-lg backdrop-blur">
-          <button
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center rounded-full border bg-background/80 text-xs shadow-lg backdrop-blur">
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label="Previous page"
             disabled={page <= 1}
             onClick={() => setPage(page - 1)}
-            className="rounded-full p-2 hover:bg-muted disabled:opacity-40"
+            className="rounded-full"
           >
             <IoChevronBack />
-          </button>
+          </Button>
           <span data-testid="pdf-page-indicator" className="tabular-nums">
             {page} / {pages}
           </span>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label="Next page"
             disabled={page >= pages}
             onClick={() => setPage(page + 1)}
-            className="rounded-full p-2 hover:bg-muted disabled:opacity-40"
+            className="rounded-full"
           >
             <IoChevronForward />
-          </button>
+          </Button>
         </div>
       )}
     </div>
