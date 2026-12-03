@@ -55,7 +55,7 @@ export function PdfItem({
           <IoBanOutline />
         </Button>
       </UplofileCancel>
-      {item.status === "error" && (
+      {(item.status === "error" || item.status === "canceled") && (
         <UplofileRetry uid={item.uid} asChild>
           <Button variant="ghost" size="icon" title="Retry upload">
             <IoRefreshOutline />
