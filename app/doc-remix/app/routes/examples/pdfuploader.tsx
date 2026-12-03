@@ -33,8 +33,8 @@ const ExamplePdfUploader = () => {
           both the file picker and drops
         </>,
         <>
-          The preview is available while the file is still uploading, because
-          it reads the local <code className="code-inline">File</code>
+          The preview is available while the file is still uploading, because it
+          reads the local <code className="code-inline">File</code>
         </>,
         <>
           pdf.js reads the PDF into memory to render it; the upload itself

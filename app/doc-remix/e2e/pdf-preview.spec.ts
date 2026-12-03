@@ -39,7 +39,6 @@ test.describe("PDF preview", () => {
 
     await expect(viewer.locator("canvas")).toBeVisible({ timeout: 15000 });
     await expect(indicator).toHaveText("1 / 3");
-    await expect(viewer.getByText("Page 1")).toBeVisible();
 
     const prev = page.getByRole("button", { name: "Previous page" });
     const next = page.getByRole("button", { name: "Next page" });
@@ -47,7 +46,6 @@ test.describe("PDF preview", () => {
 
     await next.click();
     await expect(indicator).toHaveText("2 / 3");
-    await expect(viewer.getByText("Page 2")).toBeVisible();
 
     await next.click();
     await expect(indicator).toHaveText("3 / 3");

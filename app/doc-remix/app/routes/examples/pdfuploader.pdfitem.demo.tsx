@@ -8,10 +8,10 @@ import {
 import {
   IoBanOutline,
   IoCloseOutline,
-  IoDocumentTextOutline,
   IoRefreshOutline,
 } from "react-icons/io5";
-import { formatBytes } from "@/lib/utils.ts";
+
+const action = "shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted";
 
 export function PdfItem({
   item,
@@ -25,77 +25,46 @@ export function PdfItem({
   return (
     <li
       className={clsx(
-        "flex min-w-0 items-center gap-3 p-3 rounded-xl border transition-colors",
-        selected ? "border-primary bg-primary/5" : "hover:bg-muted/50",
+        "flex min-w-0 items-center gap-2 rounded-xl border p-3",
+        selected && "border-primary bg-primary/5",
       )}
     >
       <button
-        type="button"
-        onClick={onSelect}
         aria-pressed={selected}
-        className="flex flex-1 min-w-0 items-center gap-3 text-left"
+        onClick={onSelect}
+        className="min-w-0 flex-1 space-y-1 text-left"
       >
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <IoDocumentTextOutline className="h-5 w-5" />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold truncate" title={item.name}>
-            {item.name}
+        <p className="truncate text-sm font-semibold" title={item.name}>
+          {item.name}
+        </p>
+        {item.status === "uploading" ? (
+          <div className="h-1 rounded-full bg-secondary">
+            <div
+              className="h-full rounded-full bg-primary transition-all"
+              style={{ width: `${item.progress ?? 0}%` }}
+            />
+          </div>
+        ) : (
+          <p
+            data-state={item.status}
+            className="text-xs uppercase text-muted-foreground data-[state=done]:text-emerald-600 data-[state=error]:text-destructive"
+          >
+            {item.status}
           </p>
-          {item.status === "uploading" ? (
-            <div className="flex items-center gap-2 mt-1">
-              <div className="flex-1 h-1 bg-secondary rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-primary transition-all duration-300"
-                  style={{ width: `${item.progress ?? 0}%` }}
-                />
-              </div>
-              <span className="text-[10px] font-medium tabular-nums">
-                {item.progress ?? 0}%
-              </span>
-            </div>
-          ) : (
-            <p
-              className={clsx(
-                "text-[10px] font-bold uppercase tracking-wider",
-                item.status === "done" && "text-emerald-600",
-                item.status === "error" && "text-destructive",
-                item.status !== "done" &&
-                  item.status !== "error" &&
-                  "text-muted-foreground",
-              )}
-            >
-              {item.status}
-              {item.file && ` · ${formatBytes(item.file.size)}`}
-            </p>
-          )}
-        </div>
+        )}
       </button>
 
-      {item.status === "uploading" && (
-        <UplofileCancel
-          uid={item.uid}
-          title="Cancel upload"
-          className="shrink-0 p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-        >
-          <IoBanOutline className="h-4 w-4" />
-        </UplofileCancel>
-      )}
+      {/* Cancel only renders while the file is uploading. */}
+      <UplofileCancel uid={item.uid} title="Cancel upload" className={action}>
+        <IoBanOutline />
+      </UplofileCancel>
       {item.status === "error" && (
-        <UplofileRetry
-          uid={item.uid}
-          title="Retry upload"
-          className="shrink-0 p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
-        >
-          <IoRefreshOutline className="h-4 w-4" />
+        <UplofileRetry uid={item.uid} title="Retry upload" className={action}>
+          <IoRefreshOutline />
         </UplofileRetry>
       )}
-      <UplofileRemove
-        uid={item.uid}
-        title="Remove file"
-        className="shrink-0 p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-      >
-        <IoCloseOutline className="h-4 w-4" />
+      <UplofileRemove uid={item.uid} title="Remove file" className={action}>
+        <IoCloseOutline />
       </UplofileRemove>
     </li>
   );
