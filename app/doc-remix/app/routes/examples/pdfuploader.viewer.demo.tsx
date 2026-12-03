@@ -13,14 +13,14 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 const MAX_WIDTH = 640;
 
 export default function PdfViewer({ source }: { source: File | string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number>();
   const [pages, setPages] = useState(0);
   const [page, setPage] = useState(1);
 
-  // Fit the page to the container so it works on narrow screens.
+  // Fit the page to the box width so it works on narrow screens.
   useEffect(() => {
-    const el = containerRef.current;
+    const el = scrollRef.current;
     if (!el) return;
     const observer = new ResizeObserver(([entry]) => {
       setWidth(Math.min(entry.contentRect.width, MAX_WIDTH));
@@ -30,29 +30,35 @@ export default function PdfViewer({ source }: { source: File | string }) {
   }, []);
 
   return (
+    // The box has a fixed 3:4 ratio (capped at 75vh), so loading a page or
+    // switching files never changes its height. Taller pages scroll inside.
     <div
-      ref={containerRef}
       data-testid="pdf-viewer"
-      className="relative flex justify-center w-full min-h-64 overflow-hidden rounded-2xl border bg-muted/30 p-2"
+      className="relative w-full aspect-[3/4] max-h-[75vh] overflow-hidden rounded-2xl border bg-muted/30"
     >
-      {width !== undefined && (
-        <Document
-          file={source}
-          onLoadSuccess={(pdf) => setPages(pdf.numPages)}
-          loading={
-            <p className="p-8 text-sm text-muted-foreground">Loading PDF…</p>
-          }
-          error={
-            <p className="p-8 text-sm text-destructive">
-              Could not load this PDF.
-            </p>
-          }
-        >
-          <Page pageNumber={page} width={width - 16} />
-        </Document>
-      )}
+      <div
+        ref={scrollRef}
+        className="absolute inset-0 flex justify-center overflow-y-auto [scrollbar-gutter:stable] p-2 pb-16"
+      >
+        {width !== undefined && (
+          <Document
+            file={source}
+            onLoadSuccess={(pdf) => setPages(pdf.numPages)}
+            loading={
+              <p className="p-8 text-sm text-muted-foreground">Loading PDF…</p>
+            }
+            error={
+              <p className="p-8 text-sm text-destructive">
+                Could not load this PDF.
+              </p>
+            }
+          >
+            <Page pageNumber={page} width={width} />
+          </Document>
+        )}
+      </div>
 
-      {/* Page controls float over the bottom of the page. */}
+      {/* Page controls float over the bottom of the box. */}
       {pages > 0 && (
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full border bg-background/80 p-1 shadow-lg backdrop-blur-md">
           <button

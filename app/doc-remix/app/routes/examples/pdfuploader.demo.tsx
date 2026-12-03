@@ -21,11 +21,14 @@ function getSelected(items: UploadFileItem[], selectedUid?: string) {
 
 function ViewerPlaceholder({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-2 h-full min-h-64 rounded-2xl border border-dashed bg-muted/20 p-6 text-center text-sm text-muted-foreground">
+    <div className="flex flex-col items-center justify-center gap-2 w-full aspect-[3/4] max-h-[75vh] rounded-2xl border border-dashed bg-muted/20 p-6 text-center text-sm text-muted-foreground">
       {children}
     </div>
   );
 }
+
+// Same box as the viewer, so nothing shifts while it loads.
+const loadingViewer = <ViewerPlaceholder>Loading viewer…</ViewerPlaceholder>;
 
 export default function PdfUploaderDemo() {
   const [selectedUid, setSelectedUid] = useState<string>();
@@ -87,12 +90,8 @@ export default function PdfUploaderDemo() {
                   }
 
                   return (
-                    <ClientOnly>
-                      <Suspense
-                        fallback={
-                          <ViewerPlaceholder>Loading viewer…</ViewerPlaceholder>
-                        }
-                      >
+                    <ClientOnly fallback={loadingViewer}>
+                      <Suspense fallback={loadingViewer}>
                         <PdfViewer key={selected.uid} source={source} />
                       </Suspense>
                     </ClientOnly>
