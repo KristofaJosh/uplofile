@@ -128,6 +128,7 @@ For more complex usage patterns, refer to the official documentation and interac
 - [Advanced File List with Actions](https://uplofile.kristofajosh.dev/examples/file-list)
 - [HTML Form Integration](https://uplofile.kristofajosh.dev/examples/form)
 - [Video Uploader](https://uplofile.kristofajosh.dev/examples/video)
+- [PDF Upload and Preview (react-pdf)](https://uplofile.kristofajosh.dev/examples/pdf)
 - [Before Upload Validation](https://uplofile.kristofajosh.dev/examples/validation)
 - [Sortable Dnd-Kit Gallery](https://uplofile.kristofajosh.dev/examples/sortable-gallery)
 - [Pause / Resume (Resumable Uploads)](https://uplofile.kristofajosh.dev/examples/pause-resume)
