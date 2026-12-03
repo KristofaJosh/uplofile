@@ -25,7 +25,7 @@ export function PdfItem({
   return (
     <li
       className={clsx(
-        "flex items-center gap-3 p-3 rounded-xl border transition-colors",
+        "flex min-w-0 items-center gap-3 p-3 rounded-xl border transition-colors",
         selected ? "border-primary bg-primary/5" : "hover:bg-muted/50",
       )}
     >
@@ -39,7 +39,9 @@ export function PdfItem({
           <IoDocumentTextOutline className="h-5 w-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold truncate">{item.name}</p>
+          <p className="text-sm font-semibold truncate" title={item.name}>
+            {item.name}
+          </p>
           {item.status === "uploading" ? (
             <div className="flex items-center gap-2 mt-1">
               <div className="flex-1 h-1 bg-secondary rounded-full overflow-hidden">
@@ -74,7 +76,7 @@ export function PdfItem({
         <UplofileCancel
           uid={item.uid}
           title="Cancel upload"
-          className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+          className="shrink-0 p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
         >
           <IoBanOutline className="h-4 w-4" />
         </UplofileCancel>
@@ -83,7 +85,7 @@ export function PdfItem({
         <UplofileRetry
           uid={item.uid}
           title="Retry upload"
-          className="p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+          className="shrink-0 p-2 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
         >
           <IoRefreshOutline className="h-4 w-4" />
         </UplofileRetry>
@@ -91,7 +93,7 @@ export function PdfItem({
       <UplofileRemove
         uid={item.uid}
         title="Remove file"
-        className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+        className="shrink-0 p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
       >
         <IoCloseOutline className="h-4 w-4" />
       </UplofileRemove>

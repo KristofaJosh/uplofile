@@ -33,31 +33,31 @@ export default function PdfUploaderDemo() {
   return (
     <div className="w-full max-w-4xl mx-auto">
       <UplofileRoot upload={mockUpload} accept="application/pdf" multiple>
-        <div className="grid gap-6 md:grid-cols-2 md:items-start">
-          <div className="space-y-4 min-w-0">
-            <UplofileDropzone asChild>
-              <UplofileTrigger asChild>
-                <div className="flex flex-col items-center justify-center gap-3 w-full h-40 p-6 text-center border-2 border-dashed border-muted-foreground/25 rounded-3xl bg-muted/5 hover:bg-muted/10 hover:border-primary/50 transition-all cursor-pointer data-[dragging=true]:border-primary data-[dragging=true]:bg-primary/10">
-                  <div className="p-3 rounded-2xl bg-background border shadow-sm text-primary">
-                    <IoCloudUploadOutline className="h-6 w-6" />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm font-bold tracking-tight">
-                      Click or drag PDFs to upload
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      PDF files only
-                    </p>
-                  </div>
+        <div className="space-y-6">
+          <UplofileDropzone asChild>
+            <UplofileTrigger asChild>
+              <div className="flex flex-col items-center justify-center gap-3 w-full h-40 p-6 text-center border-2 border-dashed border-muted-foreground/25 rounded-3xl bg-muted/5 hover:bg-muted/10 hover:border-primary/50 transition-all cursor-pointer data-[dragging=true]:border-primary data-[dragging=true]:bg-primary/10">
+                <div className="p-3 rounded-2xl bg-background border shadow-sm text-primary">
+                  <IoCloudUploadOutline className="h-6 w-6" />
                 </div>
-              </UplofileTrigger>
-            </UplofileDropzone>
+                <div className="space-y-1">
+                  <p className="text-sm font-bold tracking-tight">
+                    Click or drag PDFs to upload
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    PDF files only
+                  </p>
+                </div>
+              </div>
+            </UplofileTrigger>
+          </UplofileDropzone>
 
+          <div className="grid gap-6 md:grid-cols-2 md:items-start">
             <UplofilePreview
               render={({ items }) => {
                 const selected = getSelected(items, selectedUid);
                 return (
-                  <ul className="grid gap-2">
+                  <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
                     {items.map((item) => (
                       <PdfItem
                         key={item.uid}
@@ -70,37 +70,36 @@ export default function PdfUploaderDemo() {
                 );
               }}
             />
-          </div>
+            <div className="min-w-0 md:sticky md:top-20">
+              <UplofilePreview
+                render={({ items }) => {
+                  const selected = getSelected(items, selectedUid);
+                  // Prefer the local File so the viewer doesn't reload when the upload ends.
+                  const source = selected?.file ?? selected?.url;
 
-          <div className="min-w-0 md:sticky md:top-20">
-            <UplofilePreview
-              render={({ items }) => {
-                const selected = getSelected(items, selectedUid);
-                // Prefer the local File so the viewer doesn't reload when the upload ends.
-                const source = selected?.file ?? selected?.url;
+                  if (!selected || !source) {
+                    return (
+                      <ViewerPlaceholder>
+                        <IoDocumentTextOutline className="h-8 w-8 opacity-40" />
+                        Upload a PDF to preview it here
+                      </ViewerPlaceholder>
+                    );
+                  }
 
-                if (!selected || !source) {
                   return (
-                    <ViewerPlaceholder>
-                      <IoDocumentTextOutline className="h-8 w-8 opacity-40" />
-                      Upload a PDF to preview it here
-                    </ViewerPlaceholder>
+                    <ClientOnly>
+                      <Suspense
+                        fallback={
+                          <ViewerPlaceholder>Loading viewer…</ViewerPlaceholder>
+                        }
+                      >
+                        <PdfViewer key={selected.uid} source={source} />
+                      </Suspense>
+                    </ClientOnly>
                   );
-                }
-
-                return (
-                  <ClientOnly>
-                    <Suspense
-                      fallback={
-                        <ViewerPlaceholder>Loading viewer…</ViewerPlaceholder>
-                      }
-                    >
-                      <PdfViewer key={selected.uid} source={source} />
-                    </Suspense>
-                  </ClientOnly>
-                );
-              }}
-            />
+                }}
+              />
+            </div>
           </div>
         </div>
       </UplofileRoot>
