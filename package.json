@@ -13,6 +13,6 @@
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/git": "^10.0.1",
     "prettier": "3.10.1",
-    "semantic-release": "^25.0.8"
+    "semantic-release": "^26.0.1"
   }
 }
